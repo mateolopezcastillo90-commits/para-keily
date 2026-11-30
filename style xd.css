@@ -1,0 +1,530 @@
+:root {
+  --rosa: #ff4d79;
+  --rosa-claro: #ff8fab;
+  --rosa-suave: #ffc2d1;
+  --vino: #2a0716;
+  --texto: #ffeef3;
+  --texto-suave: #f3c0cf;
+  --cristal: rgba(255, 255, 255, 0.09);
+  --borde: rgba(255, 190, 210, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fondo: noche romántica con brillos y patrón de corazones */
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--texto);
+  background-color: var(--vino);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M30 52 C10 38 14 22 24 22 C28 22 30 25 30 27 C30 25 32 22 36 22 C46 22 50 38 30 52Z' fill='%23ffffff' fill-opacity='0.05'/%3E%3Cpath d='M90 108 C74 96 77 83 85 83 C88 83 90 85 90 87 C90 85 92 83 95 83 C103 83 106 96 90 108Z' fill='%23ff8fab' fill-opacity='0.07'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 15% 10%, rgba(255, 77, 121, 0.35), transparent 45%),
+    radial-gradient(circle at 85% 40%, rgba(255, 143, 171, 0.22), transparent 45%),
+    radial-gradient(circle at 20% 85%, rgba(190, 24, 93, 0.35), transparent 50%),
+    linear-gradient(165deg, #2a0716 0%, #5a0f33 45%, #8a1c4a 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* ---------- Corazones de fondo ---------- */
+#fondo {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-corazon {
+  position: absolute;
+  bottom: -3rem;
+  color: var(--rosa-claro);
+  text-shadow: 0 0 14px rgba(255, 77, 121, 0.7);
+  animation: flotar linear forwards;
+}
+
+@keyframes flotar {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.75; }
+  100% { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+}
+
+/* Todo el contenido por encima del fondo */
+header, nav, main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Encabezado ---------- */
+.hero {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #fff;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255, 77, 121, 0.35), transparent 60%),
+    linear-gradient(to bottom, rgba(42, 7, 22, 0.15), rgba(42, 7, 22, 0.55));
+  border-bottom: 1px solid var(--borde);
+}
+
+.hero .mini {
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.hero h1 {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(4rem, 17vw, 8rem);
+  line-height: 1.1;
+  margin: 0.3rem 0;
+  text-shadow: 0 0 28px rgba(255, 77, 121, 0.8), 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.latido {
+  font-size: 4rem;
+  color: var(--rosa);
+  filter: drop-shadow(0 0 16px rgba(255, 77, 121, 0.9));
+  animation: latir 1.3s ease-in-out infinite;
+}
+
+@keyframes latir {
+  0%, 100% { transform: scale(1); }
+  25%      { transform: scale(1.25); }
+  50%      { transform: scale(1); }
+  75%      { transform: scale(1.15); }
+}
+
+.lema {
+  font-size: 1.15rem;
+  margin: 1rem 0 2rem;
+  font-style: italic;
+}
+
+.bajar {
+  color: #fff;
+  text-decoration: none;
+  border: 2px solid #fff;
+  padding: 0.6rem 1.6rem;
+  border-radius: 999px;
+  transition: 0.2s;
+}
+
+.bajar:hover {
+  background: #fff;
+  color: #be123c;
+}
+
+/* ---------- Menú ---------- */
+nav {
+  background: rgba(42, 7, 22, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-align: center;
+  padding: 0.9rem 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--borde);
+}
+
+nav a {
+  color: var(--rosa-suave);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 0 0.6rem;
+  white-space: nowrap;
+}
+
+nav a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ---------- Estructura ---------- */
+main {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 3rem 1rem 1rem;
+}
+
+section {
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(2.2rem, 7vw, 3.2rem);
+  color: var(--rosa-claro);
+  text-shadow: 0 0 18px rgba(255, 77, 121, 0.55);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.intro {
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--texto-suave);
+  max-width: 600px;
+  margin: 0 auto 1.8rem;
+}
+
+.divisor {
+  text-align: center;
+  color: var(--rosa);
+  text-shadow: 0 0 10px rgba(255, 77, 121, 0.8);
+  letter-spacing: 0.6rem;
+  margin: 2.5rem 0;
+  font-size: 1.2rem;
+}
+
+/* Animación de aparición al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Cuánto te quiero ---------- */
+.medidor {
+  max-width: 600px;
+  margin: 0 auto 1rem;
+}
+
+.item {
+  margin-bottom: 1.1rem;
+}
+
+.item span {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: var(--rosa-suave);
+}
+
+.barra {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  height: 20px;
+  overflow: hidden;
+}
+
+.relleno {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #ff8fab, #ff4d79, #e11d48);
+  box-shadow: 0 0 14px rgba(255, 77, 121, 0.8);
+  border-radius: 999px;
+  transition: width 2.2s ease-out;
+}
+
+.infinito {
+  text-align: center;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--rosa);
+  text-shadow: 0 0 22px rgba(255, 77, 121, 0.85);
+  margin: 1rem 0 0.5rem;
+}
+
+/* ---------- Tarjetas ---------- */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+
+.tarjeta {
+  background: var(--cristal);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 1.6rem;
+  border-radius: 16px;
+  text-align: center;
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--rosa-claro);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(255, 77, 121, 0.3);
+}
+
+.tarjeta .emoji {
+  font-size: 2.4rem;
+}
+
+.tarjeta h3 {
+  color: var(--rosa-claro);
+  margin: 0.3rem 0;
+}
+
+/* ---------- Razones ---------- */
+.razones {
+  list-style: none;
+  counter-reset: razon;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.razones li {
+  counter-increment: razon;
+  position: relative;
+  background: var(--cristal);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--borde);
+  padding: 1.1rem 1.2rem 1.1rem 4rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.razones li::before {
+  content: counter(razon);
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.3rem;
+  height: 2.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff4d79, #be123c);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(255, 77, 121, 0.6);
+}
+
+.razones b {
+  color: var(--rosa-claro);
+}
+
+/* ---------- Corazón interactivo ---------- */
+.gran-corazon {
+  display: block;
+  margin: 0 auto;
+  background: none;
+  border: none;
+  font-size: 7rem;
+  line-height: 1;
+  color: var(--rosa);
+  cursor: pointer;
+  transition: transform 0.15s;
+  filter: drop-shadow(0 0 18px rgba(255, 77, 121, 0.85));
+}
+
+.gran-corazon:hover {
+  transform: scale(1.1);
+}
+
+.gran-corazon:active {
+  transform: scale(0.9);
+}
+
+.contador {
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.contador strong {
+  color: var(--rosa-claro);
+  font-size: 1.4rem;
+}
+
+.mensaje {
+  text-align: center;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.7rem;
+  color: #ffd1dd;
+  min-height: 2.5rem;
+  margin-top: 0.6rem;
+}
+
+/* ---------- Promesas ---------- */
+.promesas {
+  list-style: none;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.promesas li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--cristal);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--borde);
+  border-left: 5px solid var(--rosa-claro);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.promesas li span {
+  font-size: 1.6rem;
+}
+
+/* ---------- Frases ---------- */
+.frases {
+  display: grid;
+  gap: 1rem;
+  max-width: 700px;
+  margin: 1.5rem auto 0;
+}
+
+blockquote {
+  background: linear-gradient(135deg, rgba(255, 77, 121, 0.22), rgba(255, 255, 255, 0.07));
+  border: 1px solid var(--borde);
+  padding: 1.4rem 1.6rem;
+  border-radius: 14px;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.7rem;
+  line-height: 1.4;
+  text-align: center;
+  color: #ffd9e3;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Carta ---------- */
+.carta {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 77, 121, 0.12));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--borde);
+  padding: 2.4rem 2rem 2rem;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  max-width: 720px;
+  margin: 2rem auto 0;
+  position: relative;
+}
+
+.carta::before {
+  content: "❤";
+  position: absolute;
+  top: -1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--rosa);
+  text-shadow: 0 0 14px rgba(255, 77, 121, 0.9);
+}
+
+.carta p {
+  margin-bottom: 1.1rem;
+}
+
+.saludo {
+  font-family: "Dancing Script", cursive;
+  font-size: 2rem;
+  color: var(--rosa-claro);
+}
+
+.firma {
+  text-align: right;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.7rem;
+  color: #ffd1dd;
+}
+
+/* ---------- Final ---------- */
+.final {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.final-texto {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(3rem, 13vw, 6rem);
+  color: var(--rosa-claro);
+  text-shadow: 0 0 26px rgba(255, 77, 121, 0.85);
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+  animation: latir 1.6s ease-in-out infinite;
+}
+
+#sorpresa {
+  background: linear-gradient(135deg, #ff4d79, #be123c);
+  color: #fff;
+  border: none;
+  padding: 0.9rem 2rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 77, 121, 0.55);
+  transition: 0.2s;
+}
+
+#sorpresa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(255, 77, 121, 0.85);
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem 2.5rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Corazones al tocar ---------- */
+.corazon {
+  position: fixed;
+  bottom: -2rem;
+  font-size: 1.6rem;
+  color: var(--rosa);
+  text-shadow: 0 0 12px rgba(255, 77, 121, 0.8);
+  z-index: 50;
+  animation: subir 4s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes subir {
+  to {
+    transform: translateY(-110vh) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+/* Respeta a quien prefiere menos animación */
+@media (prefers-reduced-motion: reduce) {
+  .latido, .final-texto { animation: none; }
+  .bg-corazon { display: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+@media (max-width: 520px) {
+  nav a { margin: 0 0.35rem; font-size: 0.8rem; }
+  .carta { padding: 2rem 1.2rem 1.6rem; }
+}
